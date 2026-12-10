@@ -1,0 +1,143 @@
+[gd_scene format=4 uid="uid://dvfs3f7gj347b"]
+
+[ext_resource type="TileSet" uid="uid://d14jn2upecd0n" path="res://assets/tileset.tres" id="1_l5vim"]
+[ext_resource type="PackedScene" uid="uid://cu5f4ja6qklhc" path="res://scenes/Item.tscn" id="2_1qwms"]
+[ext_resource type="Texture2D" uid="uid://bn66i5mugf6nt" path="res://assets/sprite.png" id="3_1qtl1"]
+[ext_resource type="Resource" uid="uid://cshcji0iflx32" path="res://resources/mushroom.tres" id="3_6w704"]
+[ext_resource type="PackedScene" uid="uid://vsdpxhupmlq6" path="res://scenes/Tree.tscn" id="4_2qkej"]
+[ext_resource type="PackedScene" uid="uid://b0qyeb1pv8i43" path="res://scenes/Inventory.tscn" id="4_kxv44"]
+[ext_resource type="Texture2D" uid="uid://b7n6anoqney3d" path="res://assets/light.png" id="5_65hvk"]
+[ext_resource type="PackedScene" uid="uid://cq17umr2yxjy0" path="res://scenes/NetworkUI.tscn" id="9_1qwms"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qtl1"]
+atlas = ExtResource("3_1qtl1")
+region = Rect2(35, 36, 10, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40jfh"]
+atlas = ExtResource("3_1qtl1")
+region = Rect2(51, 36, 10, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bhk8"]
+atlas = ExtResource("3_1qtl1")
+region = Rect2(67, 36, 10, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mu3bi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qtl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40jfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bhk8")
+}],
+"loop": 1,
+"name": &"fire",
+"speed": 5.0
+}]
+
+[node name="Forest" type="Node2D" unique_id=15576821]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=895776546]
+offset_left = -35.0
+offset_top = -30.0
+offset_right = 277.0
+offset_bottom = 186.0
+color = Color(0.35833633, 0.5526828, 0.9305131, 0.5058824)
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=155240531]
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAAAAAAAAAcAAAACAAAAAAAOAAAAAAACAAAAAAAOAAEAAAACAAAAAAAOAAgAAAACAAAAAAANAAgAAAACAAAAAAAMAAgAAAACAAAAAAALAAgAAAACAAAAAAAAAAgAAAACAAAAAAAPAAAAAAACAAAAAAAPAAEAAAACAAAAAAAPAAIAAAACAAAAAAAPAAMAAAACAAAAAAAPAAcAAAACAAAAAAAPAAYAAAACAAAAAAAPAAgAAAACAAAAAAD//wkAAAACAAAAAAAAAAkAAAACAAAAAAABAAkAAAACAAAAAAACAAkAAAACAAAAAAAPAAkAAAACAAAAAAAOAAkAAAACAAAAAAANAAkAAAACAAAAAAAMAAkAAAACAAAAAAALAAkAAAACAAAAAAAKAAkAAAACAAAAAAD/////AAACAAAAAAD//wAAAAACAAAAAAD//wEAAAACAAAAAAD//wUAAAACAAAAAAD//wYAAAACAAAAAAD//wcAAAACAAAAAAD//wgAAAACAAAAAAAAAP//AAACAAAAAAABAP//AAACAAAAAAAJAP//AAACAAAAAAAKAP//AAACAAAAAAALAP//AAACAAAAAAAMAP//AAACAAAAAAANAP//AAACAAAAAAAOAP//AAACAAAAAAAPAP//AAACAAAAAAD+/wAAAAACAAAAAAD+/wEAAAACAAAAAAD+/wIAAAACAAAAAAD+/wMAAAACAAAAAAD+/wQAAAACAAAAAAD+/wUAAAACAAAAAAD+/wYAAAACAAAAAAD+/wcAAAACAAAAAAD+/wgAAAACAAAAAAD+/wkAAAACAAAAAAD+////AAACAAAAAAD+/woAAAACAAAAAAD//woAAAACAAAAAAAAAAoAAAACAAAAAAABAAoAAAACAAAAAAACAAoAAAACAAAAAAADAAoAAAACAAAAAAAEAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAACAAAAAAAKAAoAAAACAAAAAAALAAoAAAACAAAAAAAMAAoAAAACAAAAAAANAAoAAAACAAAAAAAOAAoAAAACAAAAAAAPAAoAAAACAAAAAAAQAAoAAAACAAAAAAAQAAkAAAACAAAAAAAQAAgAAAACAAAAAAAQAAcAAAACAAAAAAAQAAYAAAACAAAAAAAQAAUAAAACAAAAAAAQAAQAAAACAAAAAAAQAAMAAAACAAAAAAAQAAIAAAACAAAAAAAQAAEAAAACAAAAAAAQAAAAAAACAAAAAAAQAP//AAACAAAAAAD+//7/AAACAAAAAAD///7/AAACAAAAAAAAAP7/AAACAAAAAAABAP7/AAACAAAAAAACAP7/AAACAAAAAAADAP7/AAACAAAAAAAEAP7/AAACAAAAAAAFAP7/AAACAAAAAAAGAP7/AAACAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAAJAP7/AAACAAAAAAAKAP7/AAACAAAAAAALAP7/AAACAAAAAAAMAP7/AAACAAAAAAANAP7/AAACAAAAAAAOAP7/AAACAAAAAAAPAP7/AAACAAAAAAAQAP7/AAACAAAAAAACAP//AAACAAAAAAADAP//AAACAAAAAAAEAP//AAACAAAAAAAFAP//AAACAAAAAAAGAP//AAACAAAAAAAHAP//AAACAAAAAAAIAP//AAACAAAAAAAFAAUAAAABAAEAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAACAAAAAAAFAAEAAAACAAAAAAAEAAEAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAFAAIAAAACAAAAAAAOAAcAAAACAAAAAAAPAAUAAAACAAAAAAAOAAYAAAACAAAAAAAPAAQAAAACAAAAAAAOAAUAAAACAAAAAAAJAAUAAAADAAAAAAADAAcAAAAAAAIAAAAIAAcAAAADAAAAAAAGAAYAAAABAAIAAAAFAAYAAAABAAIAAAAEAAYAAAABAAIAAAAHAAYAAAABAAIAAAAIAAYAAAABAAIAAAADAAYAAAABAAIAAAADAAUAAAABAAIAAAADAAQAAAABAAIAAAAEAAQAAAABAAIAAAAFAAQAAAABAAIAAAAGAAQAAAABAAIAAAAHAAQAAAABAAIAAAAIAAQAAAABAAIAAAAIAAUAAAABAAIAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAQAAAAAAAAAAAALAAIAAAAAAAAAAAAKAAIAAAAAAAIAAAACAAcAAAAAAAIAAAACAAQAAAADAAAAAAAMAAQAAAABAAAAAAAGAAgAAAABAAIAAAAFAAgAAAABAAIAAAAGAAkAAAABAAIAAAALAAEAAAADAAAAAAABAAIAAAAAAAIAAAACAAIAAAABAAIAAAD//wsAAAACAAAAAAD+/wsAAAACAAAAAAAAAAsAAAACAAAAAAABAAsAAAACAAAAAAACAAsAAAACAAAAAAADAAsAAAACAAAAAAAEAAsAAAACAAAAAAAFAAsAAAACAAAAAAAGAAsAAAACAAAAAAAHAAsAAAACAAAAAAAIAAsAAAACAAAAAAAJAAsAAAACAAAAAAAKAAsAAAACAAAAAAALAAsAAAACAAAAAAAMAAsAAAACAAAAAAANAAsAAAACAAAAAAAOAAsAAAACAAAAAAAPAAsAAAACAAAAAAAQAAsAAAACAAAAAAA=")
+tile_set = ExtResource("1_l5vim")
+
+[node name="Plants" type="TileMapLayer" parent="." unique_id=103580149]
+
+[node name="Walls" type="TileMapLayer" parent="." unique_id=1535597938]
+
+[node name="Грибочек" parent="." unique_id=338416214 instance=ExtResource("2_1qwms")]
+position = Vector2(68, 57)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек2" parent="." unique_id=562680336 instance=ExtResource("2_1qwms")]
+position = Vector2(47, 62)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек3" parent="." unique_id=1446842765 instance=ExtResource("2_1qwms")]
+position = Vector2(141, 57)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек4" parent="." unique_id=225567190 instance=ExtResource("2_1qwms")]
+position = Vector2(87, 57)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек5" parent="." unique_id=1636449195 instance=ExtResource("2_1qwms")]
+position = Vector2(163, 90)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек6" parent="." unique_id=1573950063 instance=ExtResource("2_1qwms")]
+position = Vector2(158, 51)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек7" parent="." unique_id=695585005 instance=ExtResource("2_1qwms")]
+position = Vector2(67, 97)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек8" parent="." unique_id=1609302351 instance=ExtResource("2_1qwms")]
+position = Vector2(97, 76)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек9" parent="." unique_id=751816328 instance=ExtResource("2_1qwms")]
+position = Vector2(107, 63)
+item_resources = ExtResource("3_6w704")
+
+[node name="Грибочек10" parent="." unique_id=345101441 instance=ExtResource("2_1qwms")]
+position = Vector2(124, 90)
+item_resources = ExtResource("3_6w704")
+
+[node name="Дерево" parent="." unique_id=1814766606 instance=ExtResource("4_2qkej")]
+position = Vector2(169, 73)
+
+[node name="Дерево2" parent="." unique_id=1673458881 instance=ExtResource("4_2qkej")]
+position = Vector2(114, 120)
+
+[node name="Дерево3" parent="." unique_id=63348276 instance=ExtResource("4_2qkej")]
+position = Vector2(29, 98)
+
+[node name="Дерево4" parent="." unique_id=221466075 instance=ExtResource("4_2qkej")]
+position = Vector2(48, 88)
+
+[node name="Дерево5" parent="." unique_id=1928761601 instance=ExtResource("4_2qkej")]
+position = Vector2(71, 131)
+
+[node name="Дерево6" parent="." unique_id=312464826 instance=ExtResource("4_2qkej")]
+position = Vector2(123, 66)
+
+[node name="Inventory" parent="." unique_id=879434284 instance=ExtResource("4_kxv44")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=890529536]
+color = Color(0.3723277, 0.5895034, 0.99193615, 1)
+
+[node name="Camp" type="Node2D" parent="." unique_id=1443704072]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Camp" unique_id=1628642630]
+position = Vector2(108, 90)
+sprite_frames = SubResource("SpriteFrames_mu3bi")
+animation = &"fire"
+autoplay = "fire"
+frame_progress = 0.0055026095
+
+[node name="PointLight2D" type="PointLight2D" parent="Camp/AnimatedSprite2D" unique_id=51729619]
+position = Vector2(0, 3)
+scale = Vector2(0.890625, 0.890625)
+color = Color(1, 1, 0, 1)
+texture = ExtResource("5_65hvk")
+
+[node name="NetworkUi" parent="." unique_id=1579513319 instance=ExtResource("9_1qwms")]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1416202144]
+_spawnable_scenes = PackedStringArray("uid://dnjgoicq1i5hd")
+spawn_path = NodePath("..")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1494932881]
+position = Vector2(43, 39)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b0qyeb1pv8i43"]
+
+[ext_resource type="Script" uid="uid://bsov7rn0lgfdf" path="res://scripts/inventory.gd" id="1_kh8if"]
+
+[node name="Inventory" type="CanvasLayer" unique_id=879434284]
+script = ExtResource("1_kh8if")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=908317634]
+offset_right = 64.0
+offset_bottom = 52.0
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=376299695]
+layout_mode = 2
+columns = 4
